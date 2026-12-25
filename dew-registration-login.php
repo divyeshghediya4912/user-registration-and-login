@@ -201,12 +201,12 @@ class dew_registration_login {
 			</div>
 			<div class="row-colum">
 				<div class="col-md-12-colum">
-					<input id="signonname" type="text" name="username" autocomplete="username" class="required border-none" placeholder="<?php esc_attr_e( 'Username *', 'user-registration-and-login' ); ?>">
+					<input id="signonname" type="text" name="username" class="required border-none" placeholder="<?php esc_attr_e( 'Username *', 'user-registration-and-login' ); ?>">
 				</div>
 			</div>
 			<div class="row-colum">
 				<div class="col-md-12-colum">
-					<input id="email" type="text" class="required email" name="email" autocomplete="email" placeholder="<?php esc_attr_e( 'Email *', 'user-registration-and-login' ); ?>">
+					<input id="email" type="text" class="required email" name="email" autocomplete="username" placeholder="<?php esc_attr_e( 'Email *', 'user-registration-and-login' ); ?>">
 				</div>
 			</div>
 			<div class="row-colum">
@@ -275,17 +275,17 @@ class dew_registration_login {
 			<?php wp_nonce_field('ajax-profile-nonce', 'signonsecurity'); ?>
 			<div class="row-colum">
 				<div class="col-md-12-colum">
-					<input id="firstname" type="text" name="firstname" class="required border-none" placeholder="<?php esc_attr_e( 'First Name *', 'user-registration-and-login' ); ?>" value="<?php echo esc_attr( $current_user->user_firstname ); ?>">
+					<input id="firstname" type="text" name="firstname" autocomplete="given-name" class="required border-none" placeholder="<?php esc_attr_e( 'First Name *', 'user-registration-and-login' ); ?>" value="<?php echo esc_attr( $current_user->user_firstname ); ?>">
 				</div>
 			</div>
 			<div class="row-colum">
 				<div class="col-md-12-colum">
-					<input id="lastname" type="text" name="lastname" class="required border-none" placeholder="<?php esc_attr_e( 'Last Name *', 'user-registration-and-login' ); ?>" value="<?php echo esc_attr( $current_user->user_lastname ); ?>">
+					<input id="lastname" type="text" name="lastname" autocomplete="family-name" class="required border-none" placeholder="<?php esc_attr_e( 'Last Name *', 'user-registration-and-login' ); ?>" value="<?php echo esc_attr( $current_user->user_lastname ); ?>">
 				</div>
 			</div>
 			<div class="row-colum">
 				<div class="col-md-12-colum">
-					<input id="email" type="text" class="required email" name="email" placeholder="<?php esc_attr_e( 'Email *', 'user-registration-and-login' ); ?>" value="<?php echo esc_attr( $current_user->user_email ); ?>">
+					<input id="email" type="text" class="required email" name="email" autocomplete="email" placeholder="<?php esc_attr_e( 'Email *', 'user-registration-and-login' ); ?>" value="<?php echo esc_attr( $current_user->user_email ); ?>">
 				</div>
 			</div>
 			<div class="row-colum">

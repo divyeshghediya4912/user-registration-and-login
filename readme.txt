@@ -106,7 +106,8 @@ Ask in the [support forum](https://wordpress.org/support/plugin/user-registratio
 
 = 1.1.3 =
 
-* Tweak: Browsers and password managers can better fill in the login, registration and password fields.
+* Tweak: Browsers and password managers can better fill in the login, registration, profile and password fields.
+* Tweak: When visitors register, password managers are now guided to save the email address as the sign-in name.
 
 = 1.1.2 =
 
