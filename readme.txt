@@ -3,8 +3,8 @@
 Contributors: dewtechnolab, dew491212
 Tags: login form, registration form, ajax login, user registration, frontend login
 Requires at least: 4.6
-Stable tag: 1.1.3
-Version: 1.1.3
+Stable tag: 1.1.4
+Version: 1.1.4
 Tested up to: 7.2
 Requires PHP: 7.4
 License: GPLv3 or later
@@ -104,6 +104,11 @@ Ask in the [support forum](https://wordpress.org/support/plugin/user-registratio
 
 
 
+= 1.1.4 =
+
+* Tweak: Browsers and password managers can better fill in the login, registration, profile and password fields.
+* Tweak: When visitors register, password managers are now guided to save the email address as the sign-in name.
+
 = 1.1.3 =
 
 * Fix: The plugin can now be translated on translate.wordpress.org.
@@ -167,6 +172,10 @@ Ask in the [support forum](https://wordpress.org/support/plugin/user-registratio
 
 
 
+= 1.1.4 =
+
+* Browsers and password managers fill in the forms better. Existing accounts and settings are not affected.
+
 = 1.1.3 =
 
 * The plugin can now be translated on WordPress.org, and needs WordPress 4.6 or later. The forms work exactly as before.
@@ -182,8 +191,6 @@ Ask in the [support forum](https://wordpress.org/support/plugin/user-registratio
 = 1.1.0 =
 
 Security and bug-fix release: the forms work again on current WordPress, passwords are saved exactly as typed, and registration follows your site settings. Recommended for all users.
-
-
 
 = 1.0.3 =
 
