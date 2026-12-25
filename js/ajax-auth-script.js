@@ -1,8 +1,8 @@
 jQuery(document).ready(function ($) {
 	// Display form from link inside a popup
-	$('#pop_login, #pop_signup').live('click', function (e) {
-		formToFadeOut = $('form#register');
-		formtoFadeIn = $('form#login');
+	$(document).on('click', '#pop_login, #pop_signup', function (e) {
+		var formToFadeOut = $('form#register');
+		var formtoFadeIn = $('form#login');
 		if ($(this).attr('id') == 'pop_signup') {
 			formToFadeOut = $('form#login');
 			formtoFadeIn = $('form#register');
@@ -23,43 +23,44 @@ jQuery(document).ready(function ($) {
 	// Show the login/signup popup on click
 	$('#show_login, #show_signup').on('click', function (e) {
 		$('body').prepend('<div class="login_overlay"></div>');
-		if ($(this).attr('id') == 'show_login') 
+		if ($(this).attr('id') == 'show_login')
 			$('form#login').fadeIn(500);
-		else 
+		else
 			$('form#register').fadeIn(500);
 		e.preventDefault();
 	});
 
+	// Shown when the request fails, e.g. an expired nonce (-1) or a server error
+	function showRequestError(ctrl) {
+		$('p.status', ctrl).text(ajax_auth_object.errormessage);
+	}
+
 	// Perform AJAX register on form submit
 	$('form#register').on('submit', function (e) {
 		if (!$(this).valid()) return false;
+		var ctrl = $(this);
 		$('p.status', this).show().text(ajax_auth_object.loadingmessage);
-		action = 'ajaxregister';
-		username = $('#signonname').val();
-		firstname = $('#firstname').val();
-		lastname = $('#lastname').val();
-		password = $('#password').val();
-		email = $('#email').val();
-		security = $('#signonsecurity').val();
-		ctrl = $(this);
 		$.ajax({
 			type: 'POST',
 			dataType: 'json',
 			url: ajax_auth_object.ajaxurl,
 			data: {
-				'action': action,
-				'username': username,
-				'firstname': firstname,
-				'lastname': lastname,
-				'password': password,
-				'email': email,
-				'security': security
+				'action': 'ajaxregister',
+				'username': ctrl.find('[name="username"]').val(),
+				'firstname': ctrl.find('[name="firstname"]').val(),
+				'lastname': ctrl.find('[name="lastname"]').val(),
+				'password': ctrl.find('[name="password"]').val(),
+				'email': ctrl.find('[name="email"]').val(),
+				'security': ctrl.find('[name="signonsecurity"]').val()
 			},
 			success: function (data) {
 				$('p.status', ctrl).text(data.message);
 				if (data.signedin == true) {
 					document.location.href = ajax_auth_object.redirecturls;
 				}
+			},
+			error: function () {
+				showRequestError(ctrl);
 			}
 		});
 		e.preventDefault();
@@ -68,29 +69,27 @@ jQuery(document).ready(function ($) {
 	// Perform AJAX login on form submit
 	$('form#login').on('submit', function (e) {
 		if (!$(this).valid()) return false;
+		var ctrl = $(this);
 		$('p.status', this).show().text(ajax_auth_object.loadingmessage);
-		action = 'ajaxlogin';
-		username = 	$('form#login #username').val();
-		password = $('form#login #password').val();
-		email = '';
-		security = $('form#login #security').val();
-		ctrl = $(this);
 		$.ajax({
 			type: 'POST',
 			dataType: 'json',
 			url: ajax_auth_object.ajaxurl,
 			data: {
-				'action': action,
-				'username': username,
-				'password': password,
-				'email': email,
-				'security': security
+				'action': 'ajaxlogin',
+				'username': ctrl.find('[name="username"]').val(),
+				'password': ctrl.find('[name="password"]').val(),
+				'email': '',
+				'security': ctrl.find('[name="security"]').val()
 			},
 			success: function (data) {
 				$('p.status', ctrl).text(data.message);
 				if (data.loggedin == true) {
 					document.location.href = ajax_auth_object.redirecturl;
 				}
+			},
+			error: function () {
+				showRequestError(ctrl);
 			}
 		});
 		e.preventDefault();
@@ -99,49 +98,48 @@ jQuery(document).ready(function ($) {
 	// Perform AJAX profile on form submit
 	$('form#profile').on('submit', function (e) {
 		if (!$(this).valid()) return false;
+		var ctrl = $(this);
 		$('p.status', this).show().text(ajax_auth_object.loadingmessage);
-		action = 'ajaxprofile';
-		firstname = $('#firstname').val();
-		lastname = $('#lastname').val();
-		password = $('#password').val();
-		email = $('#email').val();
-		security = $('#signonsecurity').val();
-		ctrl = $(this);
 		$.ajax({
 			type: 'POST',
 			dataType: 'json',
 			url: ajax_auth_object.ajaxurl,
 			data: {
-				'action': action,
-				'firstname': firstname,
-				'lastname': lastname,
-				'password': password,
-				'email': email,
-				'security': security
+				'action': 'ajaxprofile',
+				'firstname': ctrl.find('[name="firstname"]').val(),
+				'lastname': ctrl.find('[name="lastname"]').val(),
+				'password': ctrl.find('[name="password"]').val(),
+				'email': ctrl.find('[name="email"]').val(),
+				'security': ctrl.find('[name="signonsecurity"]').val()
 			},
 			success: function (data) {
 				$('p.status', ctrl).text(data.message);
 				if (data.update == true) {
 					//document.location.href = ajax_auth_object.redirecturl;
 				}
+			},
+			error: function () {
+				showRequestError(ctrl);
 			}
 		});
 		e.preventDefault();
 	});
 
-	// Client side form validation
+	// Client side form validation (each form on its own; a page can hold more than one)
 	if (jQuery("#register").length) {
-		jQuery("#register").validate({ 
+		jQuery("#register").validate({
 			rules:{
-				password2:{ equalTo:'#password' }	
+				password2:{ equalTo:'#register [name="password"]' }
 			}
 		});
-	} else if (jQuery("#login").length) {
+	}
+	if (jQuery("#login").length) {
 		jQuery("#login").validate();
-	} else if (jQuery("#profile").length) {
-		jQuery("#profile").validate({ 
+	}
+	if (jQuery("#profile").length) {
+		jQuery("#profile").validate({
 			rules:{
-				password2:{ equalTo:'#password' }	
+				password2:{ equalTo:'#profile [name="password"]' }
 			}
 		});
 	}
