@@ -2,7 +2,7 @@
 /**
  * Plugin Name: User Registration and Login - AJAX Login & Registration Forms
  * Description: AJAX login, registration and profile forms for your site's front end, added with shortcodes.
- * Version: 1.1.2
+ * Version: 1.1.3
  * Plugin URI: http://dewtechnolab.com/portfolio/
  * Author: Dew Technolab
  * Author URI: http://dewtechnolab.com/
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class dew_registration_login {
 
 	// Asset version, used to bust browser caches when the plugin's CSS/JS change
-	const VERSION = '1.1.2';
+	const VERSION = '1.1.3';
 
 	// Where the review request and the plugins-screen link send people
 	const REVIEW_URL = 'https://wordpress.org/support/plugin/user-registration-and-login/reviews/#new-post';
@@ -191,32 +191,32 @@ class dew_registration_login {
 			<?php wp_nonce_field('ajax-register-nonce', 'signonsecurity'); ?>
 			<div class="row-colum">
 				<div class="col-md-12-colum">
-					<input id="firstname" type="text" name="firstname" class="required border-none" placeholder="<?php esc_attr_e( 'First Name *', 'user-registration-and-login' ); ?>">
+					<input id="firstname" type="text" name="firstname" autocomplete="given-name" class="required border-none" placeholder="<?php esc_attr_e( 'First Name *', 'user-registration-and-login' ); ?>">
 				</div>
 			</div>
 			<div class="row-colum">
 				<div class="col-md-12-colum">
-					<input id="lastname" type="text" name="lastname" class="required border-none" placeholder="<?php esc_attr_e( 'Last Name *', 'user-registration-and-login' ); ?>">
+					<input id="lastname" type="text" name="lastname" autocomplete="family-name" class="required border-none" placeholder="<?php esc_attr_e( 'Last Name *', 'user-registration-and-login' ); ?>">
 				</div>
 			</div>
 			<div class="row-colum">
 				<div class="col-md-12-colum">
-					<input id="signonname" type="text" name="username" class="required border-none" placeholder="<?php esc_attr_e( 'Username *', 'user-registration-and-login' ); ?>">
+					<input id="signonname" type="text" name="username" autocomplete="username" class="required border-none" placeholder="<?php esc_attr_e( 'Username *', 'user-registration-and-login' ); ?>">
 				</div>
 			</div>
 			<div class="row-colum">
 				<div class="col-md-12-colum">
-					<input id="email" type="text" class="required email" name="email" placeholder="<?php esc_attr_e( 'Email *', 'user-registration-and-login' ); ?>">
+					<input id="email" type="text" class="required email" name="email" autocomplete="email" placeholder="<?php esc_attr_e( 'Email *', 'user-registration-and-login' ); ?>">
 				</div>
 			</div>
 			<div class="row-colum">
 				<div class="col-md-12-colum">
-					<input id="password" type="password" name="password" class="required border-none" placeholder="<?php esc_attr_e( 'Password *', 'user-registration-and-login' ); ?>">
+					<input id="password" type="password" name="password" autocomplete="new-password" class="required border-none" placeholder="<?php esc_attr_e( 'Password *', 'user-registration-and-login' ); ?>">
 				</div>
 			</div>
 			<div class="row-colum">
 				<div class="col-md-12-colum">
-					<input id="password2" type="password" name="password2" class="required border-none" placeholder="<?php esc_attr_e( 'Confirm Password *', 'user-registration-and-login' ); ?>">
+					<input id="password2" type="password" name="password2" autocomplete="new-password" class="required border-none" placeholder="<?php esc_attr_e( 'Confirm Password *', 'user-registration-and-login' ); ?>">
 				</div>
 			</div>
 			<div class="row-colum">
@@ -241,12 +241,12 @@ class dew_registration_login {
 			<?php wp_nonce_field('ajax-login-nonce', 'security'); ?>
 			<div class="row-colum-login"> 
 				<div class="col-md-12-colum">
-					<input id="username" type="text" class="required email" name="username" placeholder="<?php esc_attr_e( 'Email *', 'user-registration-and-login' ); ?>">
+					<input id="username" type="text" class="required email" name="username" autocomplete="username" placeholder="<?php esc_attr_e( 'Email *', 'user-registration-and-login' ); ?>">
 				</div>
 			</div>
 			<div class="row-colum-login">
 				<div class="col-md-12-colum">
-					<input id="password" type="password" class="required" name="password" placeholder="<?php esc_attr_e( 'Password *', 'user-registration-and-login' ); ?>">
+					<input id="password" type="password" class="required" name="password" autocomplete="current-password" placeholder="<?php esc_attr_e( 'Password *', 'user-registration-and-login' ); ?>">
 				</div>
 			</div>
 			<input class="submit_button" type="submit" value="<?php esc_attr_e( 'Login', 'user-registration-and-login' ); ?>">
@@ -290,12 +290,12 @@ class dew_registration_login {
 			</div>
 			<div class="row-colum">
 				<div class="col-md-12-colum">
-					<input id="password" type="password" name="password" class="border-none" placeholder="<?php esc_attr_e( 'Password', 'user-registration-and-login' ); ?>">
+					<input id="password" type="password" name="password" autocomplete="new-password" class="border-none" placeholder="<?php esc_attr_e( 'Password', 'user-registration-and-login' ); ?>">
 				</div>
 			</div>
 			<div class="row-colum">
 				<div class="col-md-12-colum">
-					<input id="password2" type="password" name="password2" class="border-none" placeholder="<?php esc_attr_e( 'Confirm Password', 'user-registration-and-login' ); ?>">
+					<input id="password2" type="password" name="password2" autocomplete="new-password" class="border-none" placeholder="<?php esc_attr_e( 'Confirm Password', 'user-registration-and-login' ); ?>">
 				</div>
 			</div>
 			<div class="row-colum">

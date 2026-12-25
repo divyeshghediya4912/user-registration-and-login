@@ -3,8 +3,8 @@
 Contributors: dewtechnolab, dew491212
 Tags: login form, registration form, ajax login, user registration, frontend login
 Requires at least: 4.5
-Stable tag: 1.1.2
-Version: 1.1.2
+Stable tag: 1.1.3
+Version: 1.1.3
 Tested up to: 7.2
 Requires PHP: 7.4
 License: GPLv3 or later
@@ -103,6 +103,10 @@ Ask in the [support forum](https://wordpress.org/support/plugin/user-registratio
 == Changelog ==
 
 
+
+= 1.1.3 =
+
+* Tweak: Browsers and password managers can better fill in the login, registration and password fields.
 
 = 1.1.2 =
 
