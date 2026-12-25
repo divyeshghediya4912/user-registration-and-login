@@ -2,11 +2,11 @@
 /**
  * Plugin Name: User Registration and Login - AJAX Login & Registration Forms
  * Description: AJAX login, registration and profile forms for your site's front end, added with shortcodes.
- * Version: 1.1.2
+ * Version: 1.1.3
  * Plugin URI: http://dewtechnolab.com/portfolio/
  * Author: Dew Technolab
  * Author URI: http://dewtechnolab.com/
- * Requires at least: 4.5
+ * Requires at least: 4.6
  * Requires PHP: 7.4
  * Text Domain: user-registration-and-login
  * License: GPLv3 or later
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class dew_registration_login {
 
 	// Asset version, used to bust browser caches when the plugin's CSS/JS change
-	const VERSION = '1.1.2';
+	const VERSION = '1.1.3';
 
 	// Where the review request and the plugins-screen link send people
 	const REVIEW_URL = 'https://wordpress.org/support/plugin/user-registration-and-login/reviews/#new-post';

@@ -2,9 +2,9 @@
 
 Contributors: dewtechnolab, dew491212
 Tags: login form, registration form, ajax login, user registration, frontend login
-Requires at least: 4.5
-Stable tag: 1.1.2
-Version: 1.1.2
+Requires at least: 4.6
+Stable tag: 1.1.3
+Version: 1.1.3
 Tested up to: 7.2
 Requires PHP: 7.4
 License: GPLv3 or later
@@ -104,6 +104,11 @@ Ask in the [support forum](https://wordpress.org/support/plugin/user-registratio
 
 
 
+= 1.1.3 =
+
+* Fix: The plugin can now be translated on translate.wordpress.org.
+* Changed: Requires WordPress 4.6 or later (was 4.5).
+
 = 1.1.2 =
 
 * Fix: The plugin name showed an unreadable character instead of the dash on the Plugins screen.
@@ -161,6 +166,10 @@ Ask in the [support forum](https://wordpress.org/support/plugin/user-registratio
 == Upgrade Notice ==
 
 
+
+= 1.1.3 =
+
+* The plugin can now be translated on WordPress.org, and needs WordPress 4.6 or later. The forms work exactly as before.
 
 = 1.1.2 =
 
